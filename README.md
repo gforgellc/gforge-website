@@ -1,32 +1,43 @@
-# GForge, LLC — Website Starter
+# GForge, LLC website
 
-A lightweight, mobile-friendly marketing agency starter website. Built with plain HTML, CSS and JavaScript. No dependencies or build step.
+Static website for **GForge, LLC** (Gabriel Morales): website design, social media management and business promotion. *Forging Ideas Into Impact.*
 
-## Files
-- `index.html` — homepage and content
-- `styles.css` — dark ember/forge visual design and responsive layout
-- `script.js` — mobile navigation and dynamic copyright year
+## What's inside
 
-## Preview locally
-Open `index.html` in your browser.
+```
+index.html        the whole site (one page)
+css/style.css     styles
+js/intro.js       8-bit splash intro: pixel-art blacksmith animation
+js/chiptune.js    NES-style sound chip (2 pulse, triangle, noise channels) that plays the intro music and effects
+js/main.js        menu, scroll reveals, gallery lightbox
+images/           the 8 GForge brand images (web-optimized)
+favicon.svg       orange "G" icon
+```
 
-## Before publishing
-1. Replace the custom typographic GForge mark with your official logo, if desired.
-2. **Add verified GForge contact information** to the contact section in `index.html` and replace the prelaunch placeholder. There is no working contact form yet.
-3. Review all marketing claims and service descriptions for accuracy.
-4. Optionally add actual client portfolio items with permission.
-5. Keep sensitive files, credentials, and client data out of this repository (especially if it will be public).
+No build step and no dependencies. Open `index.html` in a browser to preview.
 
-## Upload to GitHub (no terminal)
-1. Create a repository named `gforge-website` at https://github.com/new.
-2. In the repository, select **Add file > Upload files**.
-3. Select the **four files** listed above (the unzipped contents, not the ZIP itself).
-4. Select **Commit changes**.
+## The intro
 
-## Publish with GitHub Pages (static site)
-For a GitHub Free account, GitHub Pages hosting requires a **public** repository. On the repository page, go to **Settings > Pages**, under **Build and deployment**, choose **Deploy from a branch**, then set `main` and `/(root)` and save. Use a public repository only after removing private information. Pages deployment can take a few minutes. For private repository Pages support, check your GitHub plan.
+* Visitors see the forge burning with a **PRESS START** button (browsers only allow sound after a click).
+* The smith walks in, pushes a bar of metal into the forge, the fire roars, and he pulls out a glowing sword and raises it, then the GFORGE title appears and the site opens (about 11 seconds).
+* **SKIP INTRO** (or the Esc key) jumps straight to the site, and **SOUND** toggles the music.
+* It plays once per browser session. Add `?intro` to the URL or click **Replay intro** in the footer to watch it again.
 
-GitHub Pages only hosts static content. Forms requiring a server, CRM integrations, and authenticated client dashboards need additional services.
+## Push to GitHub
 
-## License and ownership
-Created as a GForge, LLC website starter for the requesting user; no third-party images or fonts bundled.
+1. Create a new empty repository on GitHub (for example `gforge-website`). Don't add a README.
+2. In a terminal, inside this folder:
+
+```bash
+git init
+git add .
+git commit -m "GForge website with 8-bit forge intro"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/gforge-website.git
+git push -u origin main
+```
+
+## Put it online
+
+* **Netlify** (your current host): in your existing Netlify site go to *Site configuration > Build & deploy > Link repository*, pick this repo, leave the build command empty and set the publish directory to `/`. Every push then updates gforge-website.netlify.app.
+* **GitHub Pages**: in the repo go to *Settings > Pages*, choose *Deploy from a branch*, branch `main`, folder `/ (root)`.

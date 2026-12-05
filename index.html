@@ -1,65 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="intro-active">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="GForge, LLC helps brands grow through digital marketing, social media content, and modern web design." />
-  <meta name="theme-color" content="#111216" />
-  <title>GForge, LLC | Forge Your Digital Presence</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GForge, LLC | Website Design, Social Media &amp; Business Promotion</title>
+  <meta name="description" content="GForge, LLC: website design, social media management and business promotion by Gabriel Morales. Forging ideas into impact. Call 401-584-0564.">
+  <meta name="theme-color" content="#120b07">
+  <meta property="og:title" content="GForge, LLC | Forging Ideas Into Impact">
+  <meta property="og:description" content="Website design, social media management and business promotion for businesses that want a bigger presence.">
+  <meta property="og:image" content="images/forge-banner.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="GForge home"><span class="brand-mark" aria-hidden="true">G<span class="spark">✦</span></span><span>G<span class="accent">FORGE</span><small>LLC</small></span></a>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
-      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="#services">Services</a><a href="#approach">Our Approach</a><a href="#work">What We Create</a><a href="#contact" class="nav-cta">Let's Talk <span aria-hidden="true">↗</span></a>
-      </nav>
+
+  <!-- ===== 8-bit splash intro ===== -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="GForge animated intro">
+    <div class="intro-stage">
+      <canvas id="intro-canvas" width="192" height="108" aria-hidden="true"></canvas>
+      <div id="intro-title" class="intro-title" aria-live="polite">
+        <p class="pix-logo">GFORGE</p>
+        <p class="pix-tag">FORGING IDEAS INTO IMPACT</p>
+        <button id="intro-enter" class="pix-btn" type="button">ENTER &#9654;</button>
+      </div>
+      <div class="intro-start-wrap">
+        <button id="intro-start" class="pix-btn pix-btn-big" type="button">&#9654; PRESS START</button>
+        <p class="pix-hint">Turn your sound on &#9835;</p>
+      </div>
     </div>
+    <div class="intro-controls">
+      <button id="intro-mute" class="pix-btn pix-btn-small" type="button" aria-pressed="false">SOUND: ON</button>
+      <button id="intro-skip" class="pix-btn pix-btn-small" type="button">SKIP INTRO &#187;</button>
+    </div>
+  </div>
+
+  <!-- ===== Site ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top" aria-label="GForge, LLC home">
+        <span class="g-badge" aria-hidden="true">G</span>
+        <span class="brand-text">GForge<span class="llc">, LLC</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#presence">Why GForge</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a class="btn btn-sm" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
-  <main id="main">
-    <section id="home" class="hero">
-      <div class="hero-glow hero-glow-1" aria-hidden="true"></div><div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> CREATIVE MARKETING & DIGITAL SOLUTIONS</p>
-          <h1>Ideas are sparks.<br><em>We make them</em><br><span class="gradient-text">impossible to ignore.</span></h1>
-          <p class="hero-lead">Your brand deserves more than ordinary. At GForge, we bring strategy and creativity together through marketing, social media, and web design.</p>
-          <div class="hero-actions"><a class="button primary" href="#services">Explore Our Services <span aria-hidden="true">↗</span></a><a class="button secondary" href="#contact">Work With Us <span aria-hidden="true">→</span></a></div>
-          <div class="hero-trust"><span class="dot"></span> Built for brands ready to stand out</div>
-        </div>
-        <div class="forge-scene" aria-label="Decorative illuminated digital forge graphic" role="img">
-          <div class="orbit orbit-outer"></div><div class="orbit orbit-mid"></div><div class="orbit orbit-inner"></div>
-          <div class="center-flame"><span class="flame-symbol">G</span></div>
-          <span class="particle particle-a"></span><span class="particle particle-b"></span><span class="particle particle-c"></span><span class="particle particle-d"></span>
-          <div class="floating-tag top-tag"><span class="signal">◉</span> CREATE</div>
-          <div class="floating-tag bottom-tag"><span class="signal">⌁</span> CONNECT</div>
+
+  <main id="top" tabindex="-1">
+
+    <!-- Hero -->
+    <section class="hero">
+      <img class="hero-img" src="images/forge-hero.jpg" alt="The GForge copper forge glowing in a blacksmith workshop, with the words GForge, LLC: Forging Ideas Into Impact" width="1659" height="948">
+      <div class="hero-content container">
+        <p class="eyebrow">Website Design &middot; Social Media &middot; Business Promotion</p>
+        <h1>GForge, LLC<br><span class="hot">Forging Ideas Into Impact</span></h1>
+        <p class="lead">Your brand, hammered into shape. GForge helps local businesses stand out online with websites, social media and promotion built to get noticed.</p>
+        <div class="cta-row">
+          <a class="btn" href="#contact">Let&rsquo;s Build Your Brand</a>
+          <a class="btn btn-ghost" href="tel:+14015840564">Call 401-584-0564</a>
         </div>
       </div>
-      <div class="hero-bottom container"><span>STRATEGY</span><span class="cross">✳</span><span>CREATIVITY</span><span class="cross">✳</span><span>DIGITAL IMPACT</span></div>
     </section>
-    <section id="services" class="section services">
-      <div class="container"><div class="section-heading"><div><p class="eyebrow">WHAT WE DO</p><h2>Everything your brand<br>needs to <span class="accent">ignite.</span></h2></div><p class="section-intro">Creative thinking meets practical execution. We help you look great, show up consistently, and connect with your audience.</p></div>
-      <div class="cards">
-        <article class="service-card"><span class="service-num">01 /</span><span class="service-icon" aria-hidden="true">↗</span><h3>Digital Marketing</h3><p>Thoughtful campaigns and promotional strategies designed to help your business make a lasting impression.</p><a href="#contact">Start a conversation <span aria-hidden="true">→</span></a></article>
-        <article class="service-card"><span class="service-num">02 /</span><span class="service-icon" aria-hidden="true">◎</span><h3>Social Media</h3><p>Engaging posts, short-form video concepts, and content that gives your audience a reason to stop scrolling.</p><a href="#contact">Start a conversation <span aria-hidden="true">→</span></a></article>
-        <article class="service-card"><span class="service-num">03 /</span><span class="service-icon" aria-hidden="true">⌘</span><h3>Website Design</h3><p>Modern, responsive websites built to showcase your business and make your next step clear to visitors.</p><a href="#contact">Start a conversation <span aria-hidden="true">→</span></a></article>
-      </div></div>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container services-grid">
+        <div class="services-copy">
+          <p class="eyebrow">What we forge</p>
+          <h2>Services</h2>
+          <div class="divider" aria-hidden="true"><span></span><svg viewBox="0 0 32 16"><path d="M2 3h22c3 0 6 1 7 3h-7l-2 3h-3v3h4v3H9v-3h4V9h-3L6 6H2z"/></svg><span></span></div>
+          <ul class="service-list">
+            <li class="service reveal">
+              <span class="medallion" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18"/><circle cx="6" cy="6" r=".6"/><circle cx="8" cy="6" r=".6"/><circle cx="10" cy="6" r=".6"/><path d="M12 11l6 3-3 1-1 3z"/></svg>
+              </span>
+              <div>
+                <h3>Website Design</h3>
+                <p>Clean, fast, mobile-friendly websites that show off what you do and make it easy for customers to reach you.</p>
+              </div>
+            </li>
+            <li class="service reveal">
+              <span class="medallion" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-4"/><circle cx="6" cy="9.5" r=".7"/><circle cx="9" cy="9.5" r=".7"/><circle cx="12" cy="9.5" r=".7"/></svg>
+              </span>
+              <div>
+                <h3>Social Media Management</h3>
+                <p>Consistent, on-brand posts and graphics that keep your business in front of the people who matter.</p>
+              </div>
+            </li>
+            <li class="service reveal">
+              <span class="medallion" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 10v4h3l7 4V6L6 10z"/><path d="M6 14l1 5h2l-1-4.5"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+              </span>
+              <div>
+                <h3>Business Promotion</h3>
+                <p>Banners, flyers, business cards and campaigns that spread the word, online and off.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <figure class="services-art reveal">
+          <img src="images/services-flyer.jpg" alt="GForge flyer listing Website Design, Social Media and Promotion with phone 401-584-0564" width="1024" height="1536" loading="lazy">
+        </figure>
+      </div>
     </section>
-    <section id="approach" class="section approach"><div class="container approach-grid"><div><p class="eyebrow">THE GFORGE WAY</p><h2>We don't do<br><span class="gradient-text">cookie-cutter.</span></h2><p class="approach-copy">Every business has its own personality. We start by understanding yours, then combine clear messaging, creative visuals, and a plan you can actually put to work.</p></div><div class="steps"><div class="step"><span>01</span><div><h3>Discover</h3><p>Understand your business, audience, and goals.</p></div></div><div class="step"><span>02</span><div><h3>Create</h3><p>Build content and designs that represent your brand.</p></div></div><div class="step"><span>03</span><div><h3>Refine</h3><p>Improve the experience as your needs evolve.</p></div></div></div></div></section>
-    <section id="work" class="section work"><div class="container"><p class="eyebrow">CREATIVE POSSIBILITIES</p><h2>Made to be <span class="accent">remembered.</span></h2><div class="work-grid"><article class="work-tile tile-one"><span class="work-visual">▶</span><span class="work-kicker">SHORT-FORM CONTENT</span><h3>Videos that move people.</h3></article><article class="work-tile tile-two"><span class="work-visual">✳</span><span class="work-kicker">BRAND CAMPAIGNS</span><h3>Ideas with an edge.</h3></article><article class="work-tile tile-three"><span class="work-visual">⌘</span><span class="work-kicker">DIGITAL EXPERIENCES</span><h3>Websites that work.</h3></article></div><p class="work-note">Conceptual examples of service categories — not a claim of completed client projects.</p></div></section>
-    <section id="contact" class="section contact"><div class="container contact-inner"><p class="eyebrow">LET'S BUILD SOMETHING</p><h2>Your next big idea<br>starts with a <span class="gradient-text">spark.</span></h2><p>Ready to talk about your brand? Get in touch to discuss your goals, creative ideas, and next steps.</p><div class="contact-placeholder">
-          <strong>Call or text GForge, LLC</strong>
-          <div class="hero-actions" style="justify-content: center; margin: 12px 0;">
-            <a class="button primary" href="tel:+14015840564" aria-label="Call GForge, LLC at 401-584-0564">Call (401) 584-0564 <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="sms:+14015840564" aria-label="Text GForge, LLC at 401-584-0564">Send a Text <span aria-hidden="true">→</span></a>
+
+    <!-- Bigger presence -->
+    <section id="presence" class="section section-alt">
+      <div class="container split">
+        <figure class="split-media reveal">
+          <img src="images/bigger-presence.jpg" alt="Cartoon blacksmith using tongs to pull a storefront into a smartphone, with the headline Give Your Business a Bigger Presence" width="1200" height="1200" loading="lazy">
+        </figure>
+        <div class="split-copy reveal">
+          <p class="eyebrow">Why GForge</p>
+          <h2>Give your business a <span class="hot">bigger presence.</span></h2>
+          <p>Your customers are on their phones. GForge takes your storefront and puts it right in their hands, with a website and social presence that look as good as the work you do.</p>
+          <ul class="checks">
+            <li>One local partner for your website, social media and promotion</li>
+            <li>Designs built around your brand, not a template</li>
+            <li>Straight talk and a direct line: call or text anytime</li>
+          </ul>
+          <a class="btn" href="#contact">Get started</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <figure class="wide-banner reveal">
+          <img src="images/forge-banner.jpg" alt="Gabriel Morales, illustrated as a blacksmith, pulling glowing metal from the GForge forge beside the tagline Forging Ideas Into Impact" width="1600" height="914" loading="lazy">
+        </figure>
+        <div class="split about-split">
+          <div class="split-copy reveal">
+            <p class="eyebrow">Meet the smith</p>
+            <h2>Gabriel Morales</h2>
+            <p class="role">Founder, GForge, LLC &middot; Digital Marketing &amp; Website Design</p>
+            <p>Every business starts as raw metal: a good idea and a lot of hard work. Gabriel founded GForge to help owners shape that into a brand people remember, with sites, posts and promotions forged by hand and finished with care.</p>
+            <p>He even has the figurine to prove it.</p>
           </div>
-          <span>Contact us to discuss marketing, social media, or website design for your business.</span>
-        </div></div></section>
+          <figure class="split-media reveal">
+            <img src="images/gforge-figurine.jpg" alt="A handcrafted figurine of Gabriel as a blacksmith at an anvil beside a glowing GForge forge, with a GForge LLC nameplate" width="1400" height="1050" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow center">Fresh off the anvil</p>
+        <h2 class="center">Brand Gallery</h2>
+        <p class="center muted">A few pieces forged for GForge itself. Tap any image to see it larger.</p>
+        <div class="gallery">
+          <button class="g-item" type="button" data-full="images/banner-small.jpg"><img src="images/banner-small.jpg" alt="GForge web banner with the smith at the forge and the tagline Forging Ideas Into Impact" width="728" height="305" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/business-card.jpg"><img src="images/business-card.jpg" alt="GForge business card for Gabriel Morales with services, phone number and website QR code" width="1046" height="1312" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/contact-card.jpg"><img src="images/contact-card.jpg" alt="Gabriel Morales contact card: Website Design, Social Media Management, Business Promotion, 401-584-0564" width="770" height="369" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/services-flyer.jpg"><img src="images/services-flyer.jpg" alt="GForge services flyer" width="1024" height="1536" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/bigger-presence.jpg"><img src="images/bigger-presence.jpg" alt="Give Your Business a Bigger Presence ad" width="1200" height="1200" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/gforge-figurine.jpg"><img src="images/gforge-figurine.jpg" alt="GForge blacksmith figurine" width="1400" height="1050" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/forge-hero.jpg"><img src="images/forge-hero.jpg" alt="GForge forge artwork" width="1659" height="948" loading="lazy"></button>
+          <button class="g-item" type="button" data-full="images/forge-banner.jpg"><img src="images/forge-banner.jpg" alt="GForge banner with the smith at the forge" width="1600" height="914" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Let&rsquo;s build your brand</p>
+          <h2>Strike while the iron&rsquo;s hot.</h2>
+          <p>Tell Gabriel about your business and what you want it to look like online. A quick call is all it takes to get started.</p>
+          <a class="phone-big" href="tel:+14015840564">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+            401-584-0564
+          </a>
+          <div class="cta-row">
+            <a class="btn" href="tel:+14015840564">Call now</a>
+            <a class="btn btn-ghost" href="sms:+14015840564">Send a text</a>
+          </div>
+        </div>
+        <figure class="split-media contact-card-fig reveal">
+          <img src="images/contact-card.jpg" alt="Gabriel Morales, Digital Marketing and Website Design, 401-584-0564, GForge LLC" width="770" height="369" loading="lazy">
+        </figure>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true">G<span class="spark">✦</span></span><span>G<span class="accent">FORGE</span><small>LLC</small></span></a><span>© <span id="year"></span> GForge, LLC. All rights reserved.</span><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top"><span class="g-badge" aria-hidden="true">G</span><span class="brand-text">GForge<span class="llc">, LLC</span></span></a>
+      <p class="footer-tag">Forging Ideas Into Impact</p>
+      <p class="small">&copy; <span id="year">2026</span> GForge, LLC &middot; <a href="tel:+14015840564">401-584-0564</a> &middot; <button type="button" class="link-btn" onclick="GForgeReplayIntro()">Replay intro &#9654;</button></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img alt="">
+  </div>
+
+  <script src="js/chiptune.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
